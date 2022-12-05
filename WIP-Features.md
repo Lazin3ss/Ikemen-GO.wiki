@@ -37,7 +37,7 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 > camera.zoomin = _zoom_out_ (float)  
 > playerinfo.leftbound = _left_bound_ (float)  
 > playerinfo.rightbound = _right_bound_ (float)  
-> scaling.topscale = _top_scale_ (float) _(<mugen 1.0) _ 
+> scaling.topscale = _top_scale_ (float) _(<mugen 1.0)_  
 > bound.screenleft = _screen_left_ (int)  
 > bound.screenright = _screen_right_ (int)  
 > stageinfo.zoffset = _zoffset_ (int)  
