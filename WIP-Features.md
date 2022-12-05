@@ -93,8 +93,6 @@ StageVar now accepts all stage parameters that ModifyStageVar can change.
 
 This parameter can be used in an individual background element, or in BGDef itself to apply globally. In mugen versions prior to 1.0, it defaults to 1 (true).
 
-# Stage Features
-
 ## BGCtrls
 ### RemapPal
 Remaps a palette from stage sff file to another palette from the same file.
