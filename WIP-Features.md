@@ -56,6 +56,9 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 **New flags:**
 > **RoundFreeze**: While asserted, round related lifebar actions and internal timers are frozen (allows maintaining current roundstate).
 
+### ChangeAnim
+New parameter: ReadPlayerID. This parameter lets a character get into the animation (including sprites) from another character.
+
 ### ChangeState/SelfState
 Now, redirecting this SCTRL to an ID different from the owner will keep the execution of the current state code.
 
@@ -71,18 +74,43 @@ Redlife now accepts an additional second value, which assigns an ammout of guard
 ### ModifyBGCtrl
 This SCTRL now accepts all parameters from new BGCtrls (RemapPal, PalFX).
 
-### New Zoom parameters
+### PlayBgm
+New parameter: StartPosition. This parameter lets you choose the sample point where the music should start playing.
+
+### PlaySnd
+**New parameters:**
+> priority = pri (integer)
+> Sets the priority of the sound. Does nothing when channel is not specified
+> A sound with higher priority will not be interrupted by sounds with lower priority
+> Defaults to 0.
+
+### ScreenBound
+New parameter: stagebound. Lets a character bypass leftbound and rightbound from stage.
+
+### Zoom
 > CameraBound:
 
 # Triggers
 
 ## New Triggers
+### BgmLength
+
+### BgmPosition
+
+### PrevAnim
+
+### ReversalDefAttr
+
+### SelfCommand
 
 ## Changes to triggers
+### Command
+When redirecting command to another player, it will now check if that player used his own command, following MUGEN behavior.
+### GetHitVar
+New parameters: ground.animtype, air.animtype, fall.animtype. They return the literal value specified in the HitDef.
+
 ### StageVar
 StageVar now accepts all stage parameters that ModifyStageVar can change.
-
-## 
 
 # Stage Features
 
@@ -113,9 +141,19 @@ Remaps a palette from stage sff file to another palette from the same file.
 (We still have to add Source -1 effect)
 
 ### PalFX
-Works like char PalFX, but for background elements instead. The effect gets applied permanently, due to how BGCtrls work, so, to reset it, you just simply have to declare with empty parameters, as all of them are optional. Using BGPalFX in a char will temporarily override all PalFX BGCtrls.
+Works like char PalFX, but for background elements instead. The effect gets applied permanently, due to how BGCtrls work, so, to reset it, you just simply have to declare it with empty parameters, as all of them are optional. Using BGPalFX in a char will temporarily override all PalFX BGCtrls.
 
 # Misc Info
+
+## AttachedChar
+Now, AttachedChars start in standby mode (meaning, they're "Tagged Out"). They must be tagged in before being able to mess with characters via RedirectID.
+AttachedChars now can also read their own fonts.
+
+## Match BGM
+BGM will now pause when the game is paused.
+
+## Processing Priority
+Characters are now processed following the next priority rule based on movetype: A > I > H.
 
 ## New Command-line settings
 
@@ -126,8 +164,19 @@ Works like char PalFX, but for background elements instead. The effect gets appl
 ### Constant parsing in Statedef
 Constants can now be parsed in Statedef headers using `const()` trigger. This allows to easily change character state numbers to avoid conflicts between characters and gameplay systems.
 
+### Hitdefattr and '!=' Operator
+This trigger can now be compared with an != operator in all mugenversions.
+
 ### Map assignation
 Map can get values via assignation. The syntax follows the rules of var assign, so, basically, it's used like this: `map(someMap) := 10`. This assignation can be used in all conditionals, as an individual call in ZSS, or inside mapSet/mapAdd SCTRLs in CNS.
+
+### Switch
+
+### For loop
+
+### While loop
+
+### Break, Continue
 
 ### IgnoreHitPause affecting nested blocks in ZSS
 IgnoreHitPause now also affects its nested blocks (like if or persistent ones), to avoid having to use it again and again to also affect subsequent ones. For example:
@@ -140,5 +189,10 @@ ignorehitpause if time > 0 {
 ```
 In this case, ignorehitpause will also get applied to the text SCTRL, when in 0.98.2, this will not happen.
 
-## Assert flag redirection (AssertSpecial, AssertInput, PosFreeze, Screenbound, etc)
+### Assert flag redirection (AssertSpecial, AssertInput, PosFreeze, Screenbound, etc)
 Assert flag SCTRLs can now be redirected to other players to apply its flags to them instead. This is due to changes in how characters are processed.
+
+### New trigger redirector: Player()
+This trigger redirector redirects a trigger to a player with specified PlayerNo.
+
+### CommonFx
